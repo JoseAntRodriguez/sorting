@@ -15,7 +15,13 @@ def bubblesort(elements, comparison = default_sort_function):
             is_sorted = True
 
 def insertionsort(elements, comparison = default_sort_function):
-    pass
+    for i in range(len(elements)):
+        j = i
+        while j > 0 and comparison(elements[j],elements[j-1]) == elements[j]:
+            tmp = elements[j]
+            elements[j] = elements[j-1]
+            elements[j-1] = tmp
+            j = j-1
 
 def selectionsort(elements, comparison = default_sort_function):
     pass
