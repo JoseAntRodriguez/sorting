@@ -24,27 +24,30 @@ def test_all_sorts(unsorted, sorted_list, comparison = default_sort_function):
 
 class TestCases(unittest.TestCase):
 
-    def test1():
+    def test1(self):
         unsorted = []
         sorted_list = []
         test_all_sorts(unsorted, sorted_list)
 
-    def test2():
+    def test2(self):
         unsorted = [1]
         sorted_list = [1]
         test_all_sorts(unsorted, sorted_list)
 
-    def test3():
+    def test3(self):
         unsorted = [1,2,3,4,5]
         sorted_list = [1,2,3,4,5]
         test_all_sorts(unsorted, sorted_list)
 
-    def test4():
+    def test4(self):
         unsorted = [5,4,3,2,1]
         sorted_list = [1,2,3,4,5]
         test_all_sorts(unsorted, sorted_list)
 
-    def test5():
+    def test5(self):
         unsorted = [3,1,4,5,2]
         sorted_list = [1,2,3,4,5]
         test_all_sorts(unsorted, sorted_list)
+
+if __name__ == '__main__':
+    unittest.main()
