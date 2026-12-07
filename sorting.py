@@ -1,19 +1,30 @@
 default_sort_function = lambda a, b : a if a <= b else b
 
-def bubblesort(list, comparison = default_sort_function):
+def bubblesort(elements, comparison = default_sort_function):
+    swapped = False
+    is_sorted = False
+    while not is_sorted:
+        swapped = False
+        for i in range(len(elements)-1):
+            if comparison(elements[i],elements[i+1]) == elements[i+1]:
+                swapped = True
+                tmp = elements[i]
+                elements[i] = elements[i+1]
+                elements[i+1] = tmp
+        if not swapped:
+            is_sorted = True
+
+def insertionsort(elements, comparison = default_sort_function):
     pass
 
-def insertionsort(list, comparison = default_sort_function):
+def selectionsort(elements, comparison = default_sort_function):
     pass
 
-def selectionsort(list, comparison = default_sort_function):
+def heapsort(elements, comparison = default_sort_function):
     pass
 
-def heapsort(list, comparison = default_sort_function):
+def mergesort(elements, comparison = default_sort_function):
     pass
 
-def mergesort(list, comparison = default_sort_function):
-    pass
-
-def quicksort(list, comparison = default_sort_function):
+def quicksort(elements, comparison = default_sort_function):
     pass
