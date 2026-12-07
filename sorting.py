@@ -108,7 +108,29 @@ def mergesort(elements, comparison = default_sort_function, low = 0, high = -1):
         mergesort(elements, comparison, low, middle)
         mergesort(elements, comparison, middle+1, high)
         _merge(elements, comparison, low, middle, high)
-    pass
 
-def quicksort(elements, comparison = default_sort_function):
-    pass
+# Quicksort functions
+
+def _partition(elements, comparison, low, high):
+    pivot = high # The last element of the sublist is the pivot
+    first_after_pivot = low # The earliest element that, when sorted, appears after the pivot
+    for i in range(low, high):
+        if comparison(elements[i], elements[pivot]) == elements[i]:
+            tmp = elements[i]
+            elements[i] = elements[first_after_pivot]
+            elements[first_after_pivot] = tmp
+            first_after_pivot = first_after_pivot + 1
+    # Place pivot between elements below and above it
+    tmp = elements[pivot]
+    elements[pivot] = elements[first_after_pivot]
+    elements[first_after_pivot] = tmp
+    pivot = first_after_pivot
+    return pivot
+
+def quicksort(elements, comparison = default_sort_function, low = 0, high = -1):
+    if high == -1:
+        high = len(elements)-1
+    if low < high:
+        p = _partition(elements, comparison, low, high)
+        quicksort(elements, comparison, low, p-1)
+        quicksort(elements, comparison, p+1, high)
