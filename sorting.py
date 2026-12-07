@@ -24,7 +24,14 @@ def insertionsort(elements, comparison = default_sort_function):
             j = j-1
 
 def selectionsort(elements, comparison = default_sort_function):
-    pass
+    for i in range(len(elements)):
+        chosen_element = i
+        for j in range(i,len(elements)):
+            if comparison(elements[j],elements[i]) == elements[j]:
+                chosen_element = j
+        tmp = elements[chosen_element]
+        elements[chosen_element] = elements[i]
+        elements[i] = tmp
 
 def heapsort(elements, comparison = default_sort_function):
     pass
