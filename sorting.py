@@ -33,8 +33,55 @@ def selectionsort(elements, comparison = default_sort_function):
         elements[chosen_element] = elements[i]
         elements[i] = tmp
 
+# Heapsort functions
+
+def heap_parent(n):
+    if n == 0:
+        return -1
+    # Because the index of the first element is 0, we temporarily increase n by 1, then reduce the final result by 1
+    return (n+1) // 2 - 1
+
+def heap_children(n):
+    return 2*(n+1)-1, 2*(n+1)
+
+# Bubble_down function compares a node with its two children, in order to check if it dominates them. If not, it swaps the node with the
+# dominating child and calls bubble_down again from the node's new position, until the node dominates both children or the limit is reached.
+# By default the limit is the length of the heap, but it can be made smaller, to avoid interacting with elements outside the heap and
+# already sorted
+def bubble_down(node, elements, comparison, limit = -1):
+    # If no limit specified it is the length of the heap
+    if limit == -1:
+        limit = len(elements)
+    children = heap_children(node)
+    # We determine which node dominates between the current node and its two children
+    dominating_node = node
+    if children[0] < limit and comparison(elements[dominating_node], elements[children[0]]) == elements[children[0]]:
+        dominating_node = children[0]
+    if children[1] < limit and comparison(elements[dominating_node], elements[children[1]]) == elements[children[1]]:
+        dominating_node = children[1]
+    # If the dominating node is not the current node, we swap it with one of its children. Then we call bubble_down at the node's new position
+    if dominating_node != node:
+        tmp = elements[node]
+        elements[node] = elements[dominating_node]
+        elements[dominating_node] = tmp
+        bubble_down(dominating_node, elements, comparison, limit)
+
+def make_heap(elements, comparison):
+    last_non_leaf = heap_parent(len(elements)-1)
+    for i in range(last_non_leaf,-1,-1):
+        bubble_down(i, elements, comparison)
+
 def heapsort(elements, comparison = default_sort_function):
-    pass
+    reverse_sort = lambda a, b : a if comparison(a,b) == b else b
+    make_heap(elements, reverse_sort)
+    # Choose the element from the root, exchange it with the last leaf (which puts it at the beginning of all sorted elements). This places
+    # this element outside the heap. Then call bubble_down starting at the root to reestablish the relation of dominance of the heap,
+    # excluding the sorted elements at the end of the list
+    for i in range(len(elements)-1, 0, -1):
+        tmp = elements[0]
+        elements[0] = elements[i]
+        elements[i] = tmp
+        bubble_down(0, elements, reverse_sort, i)
 
 def mergesort(elements, comparison = default_sort_function):
     pass
