@@ -1,0 +1,50 @@
+import unittest
+from sorting import bubblesort, insertionsort, selectionsort, heapsort, mergesort, quicksort, default_sort_function
+
+def test_all_sorts(unsorted, sorted_list, comparison = default_sort_function):
+    new_unsorted = unsorted
+    bubblesort(new_unsorted, comparison)
+    assert new_unsorted == sorted_list
+    new_unsorted = unsorted
+    insertionsort(new_unsorted, comparison)
+    assert new_unsorted == sorted_list
+    new_unsorted = unsorted
+    selectionsort(new_unsorted, comparison)
+    assert new_unsorted == sorted_list
+    new_unsorted = unsorted
+    heapsort(new_unsorted, comparison)
+    assert new_unsorted == sorted_list
+    new_unsorted = unsorted
+    mergesort(new_unsorted, comparison)
+    assert new_unsorted == sorted_list
+    new_unsorted = unsorted
+    quicksort(new_unsorted, comparison)
+    assert new_unsorted == sorted_list
+    
+
+class TestCases(unittest.TestCase):
+
+    def test1():
+        unsorted = []
+        sorted_list = []
+        test_all_sorts(unsorted, sorted_list)
+
+    def test2():
+        unsorted = [1]
+        sorted_list = [1]
+        test_all_sorts(unsorted, sorted_list)
+
+    def test3():
+        unsorted = [1,2,3,4,5]
+        sorted_list = [1,2,3,4,5]
+        test_all_sorts(unsorted, sorted_list)
+
+    def test4():
+        unsorted = [5,4,3,2,1]
+        sorted_list = [1,2,3,4,5]
+        test_all_sorts(unsorted, sorted_list)
+
+    def test5():
+        unsorted = [3,1,4,5,2]
+        sorted_list = [1,2,3,4,5]
+        test_all_sorts(unsorted, sorted_list)
